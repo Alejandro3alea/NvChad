@@ -80,6 +80,29 @@ local plugins = {
         end,
     },
     {
+        "stevearc/conform.nvim",
+        event = { "BufWritePre" },
+        opts = {
+            formatters_by_ft = {
+                python = { "black" },
+                lua = { "stylua" },
+                sh = { "shfmt" },
+                javascript = { "prettier" },
+                typescript = { "prettier" },
+                html = { "prettier" },
+                css = { "prettier" },
+                json = { "prettier" },
+                yaml = { "prettier" },
+                markdown = { "prettier" },
+            },
+            format_on_save = {
+                timeout_ms = 500,
+                lsp_fallback = true,
+            },
+        },
+    },
+
+    {
         "Mofiqul/vscode.nvim",
         lazy = false,
         priority = 1000,
@@ -142,20 +165,25 @@ local plugins = {
     require("plugins.UI.snacks"),
 
     -- UX
-    -- require("plugins.UX.tabout"),
-    -- {
-    --     "ziontee113/icon-picker.nvim",
-    --     lazy = false,
-    --     config = function()
-    --         require("icon-picker").setup({ disable_legacy_commands = true })
-    --
-    --         local opts = { noremap = true, silent = true }
-    --
-    --         vim.keymap.set("n", "<Leader>i", "<cmd>IconPickerNormal<cr>", opts)
-    --         vim.keymap.set("n", "<Leader>y", "<cmd>IconPickerYank<cr>", opts) --> Yank the selected icon into register
-    --         vim.keymap.set("i", "<C-i>", "<cmd>IconPickerInsert<cr>", opts)
-    --     end
-    -- },
+    {
+        "princejoogie/chafa.nvim",
+        lazy = false,
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+            "m00qek/baleia.nvim"
+        },
+        config = function()
+            require("chafa").setup({
+                render = {
+                    min_padding = 5,
+                    show_label = true,
+                },
+                events = {
+                    update_on_nvim_resize = true,
+                },
+            })
+        end
+    },
 
     -- git
     require("plugins.utils.lazygit"),

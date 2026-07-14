@@ -10,17 +10,18 @@ vim.lsp.config('*', {
 })
 
 vim.lsp.config("pyright", {
-    filetypes = { "py" },
+    filetypes = { "py", "python" },
     settings = {
         python = {
             analysis = {
-                extraPaths = { "./" }, -- or use full path like "/home/user/myproject"
+                extraPaths = { "./" },
                 autoSearchPaths = true,
                 useLibraryCodeForTypes = true,
             },
         },
     },
 })
+
 
 vim.diagnostic.config({
     signs = {

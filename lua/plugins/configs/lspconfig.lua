@@ -265,7 +265,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 vim.api.nvim_create_autocmd("BufWritePre", {
     callback = function()
-        vim.lsp.buf.format()
+        require("conform").format({ lsp_fallback = true, timeout_ms = 500 })
     end,
 })
 
