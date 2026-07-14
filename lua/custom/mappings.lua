@@ -35,6 +35,18 @@ M.dap = {
             "Select all",
             opts = { noremap = true, silent = true },
         },
+        ["ff"] = {
+            "yiw/<C-r>0<CR><S-n>",
+            "Search word under cursor through the same file",
+            opts = { noremap = true, silent = true },
+        },
+        ["fw"] = {
+            function()
+                require("telescope.builtin").grep_string({ word_match = "-w" })
+            end,
+            "Search word under cursor globally",
+            opts = { noremap = true, silent = true },
+        },
 
         -- Dap
         ["<leader>b"] = {
