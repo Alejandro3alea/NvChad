@@ -184,6 +184,10 @@ local plugins = {
             })
         end
     },
+    {
+        "yaocccc/nvim-hlchunk",
+        lazy = false
+    },
 
     -- git
     require("plugins.utils.lazygit"),
