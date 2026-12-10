@@ -72,7 +72,7 @@ vim.api.nvim_create_autocmd("BufWritePost", {
     group = vim.api.nvim_create_augroup("CMakeSaver", { clear = true }),
     pattern = "CMakeLists.txt",
     callback = function()
-        vim.cmd("CMakeGenerate")
+        vim.cmd("CMakeGenerate -D CMAKE_EXPORT_COMPILE_COMMANDS=ON")
     end,
 })
 
