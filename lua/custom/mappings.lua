@@ -82,13 +82,23 @@ M.dap = {
 
 
         -- CMake
-        ["<leader>cg"] = {
-            "<cmd> CMakeGenerate <CR>",
+        ["cg"] = {
+            "<cmd> CMakeGenerate -D CMAKE_EXPORT_COMPILE_COMMANDS=ON<CR>",
             "Generate project with CMake."
         },
-        ["<leader>cb"] = {
+        ["cb"] = {
             "<cmd> CMakeBuild <CR>",
             "Build project with CMake."
+        },
+        ["cr"] = {
+            "<cmd> CMakeRun <CR>",
+            "Build project with CMake."
+        },
+
+        -- LSP
+        ["lr"] = {
+            "<cmd> LspRestart <CR>",
+            "Restart LSP system."
         }
 
         -- Other
