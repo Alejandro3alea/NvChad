@@ -25,7 +25,7 @@ return {
         "DapUninstall"
     },
     dependencies = {
-        "willamboman/mason.nvim",
+        "mason-org/mason.nvim",
         "mfussenegger/nvim-dap"
     },
     opts = {
